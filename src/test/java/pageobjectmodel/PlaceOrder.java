@@ -7,6 +7,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import pageobjectmanager.PageObjectManager;
 
+import java.io.IOException;
+
 public class PlaceOrder extends BaseClass implements PlaceOrderInterfaceElements {
 
          @FindBy(xpath=name_xpath)
@@ -33,7 +35,7 @@ public class PlaceOrder extends BaseClass implements PlaceOrderInterfaceElements
         public PlaceOrder(){
             PageFactory.initElements(driver,this);
         }
-        public static void placeOrder() throws InterruptedException {
+        public  void placeOrder() throws InterruptedException, IOException {
             clickOnElement(name);
             passInput(name, PageObjectManager.getPageObjectManager().getFileReader().getDataProperty("name"));
             Thread.sleep(4000);
@@ -52,6 +54,7 @@ public class PlaceOrder extends BaseClass implements PlaceOrderInterfaceElements
             clickOnElement(purchase);
             Thread.sleep(2000);
             getText(message);
+            takeScreenshot("placeOrder");
             clickOnElement(ok);
             Thread.sleep(4000);
             clickOnElement(logout);

@@ -7,17 +7,19 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
-import org.openqa.selenium.io.FileHandler;
 import org.openqa.selenium.support.ui.Select;
 
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import org.openqa.selenium.TakesScreenshot;
 
 public abstract class BaseClass {
     public static WebDriver driver;
@@ -138,14 +140,29 @@ public abstract class BaseClass {
         }
     }
 
-    protected String screenShot() throws IOException {
-           TakesScreenshot screenshot = (TakesScreenshot) driver;
-            String timeStamp = new SimpleDateFormat("yyyyMMdd").format(new Date());
-            File scrfile = screenshot.getScreenshotAs(OutputType.FILE);
-            File destfile = new File("Screenshot\\.png" + "_" + timeStamp + ".png");
-            FileHandler.copy(scrfile, destfile);
-            return destfile.getAbsolutePath();
-               }
+//    public String takeScreenshot(String filename) throws IOException {
+//           TakesScreenshot screenshot = (TakesScreenshot) driver;
+//            String timeStamp = new SimpleDateFormat("yyyyMMdd").format(new Date());
+//            File scrfile = screenshot.getScreenshotAs(OutputType.FILE);
+//            File destfile = new File("Screenshot\\.png" + "_" + timeStamp + ".png");
+//            FileHandler.copy(scrfile, destfile);
+//            return destfile.getAbsolutePath();
+//               }
+
+    public String takeScreenshot(String filename) throws IOException {
+        TakesScreenshot screenshot = (TakesScreenshot) driver;
+        String timeStamp = new SimpleDateFormat("yyyyMMdd_HHmmss")
+                .format(new Date());
+        File srcFile = screenshot.getScreenshotAs(OutputType.FILE);
+        File folder = new File("./Screenshots");
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+        File destFile = new File(folder, filename + "_" + timeStamp + ".png");
+        Files.copy(srcFile.toPath(), destFile.toPath(),
+                StandardCopyOption.REPLACE_EXISTING);
+        return destFile.getAbsolutePath();
+    }
 
     protected static void navigateForward() {
         try {

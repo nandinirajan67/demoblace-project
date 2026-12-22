@@ -8,6 +8,8 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 import pageobjectmanager.PageObjectManager;
 
+import java.io.IOException;
+
 
 public class Login extends BaseClass implements LoginInterfaceElements {
     @FindBy(xpath= login_xpath )
@@ -26,13 +28,14 @@ public class Login extends BaseClass implements LoginInterfaceElements {
 public Login(){
     PageFactory.initElements(driver,this);
 }
-    public static void login() throws InterruptedException {
+    public  void login() throws InterruptedException , IOException {
 
         clickOnElement(login);
         Thread.sleep(5000);
         passInput(username,PageObjectManager.getPageObjectManager().getFileReader().getDataProperty("username"));
         passInput(password, PageObjectManager.getPageObjectManager().getFileReader().getDataProperty("password"));
         clickOnElement(signin);
+        takeScreenshot("login");
         Thread.sleep(4000);
        getText(title);
 //       System.out.println("login page has been updated with single line");

@@ -6,6 +6,8 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
+import java.io.IOException;
+
 public class Cart extends BaseClass implements CartInterfaceElements {
 
 
@@ -20,10 +22,11 @@ public class Cart extends BaseClass implements CartInterfaceElements {
     public Cart(){
         PageFactory.initElements(driver,this);
     }
-    public static void cart() throws InterruptedException {
+    public  void cart() throws InterruptedException, IOException {
         Thread.sleep(6000);
         clickOnElement(cartt);
         clickOnElement(placeorder);
+        takeScreenshot("cart");
 
     }
 }
