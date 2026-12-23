@@ -271,6 +271,14 @@ protected static void close(){
             Assert.fail("ERROR OCCUR DURING CLOSING THE PROGRAM");
         }
 }
+    public static void clearText(WebElement element) {
+        try {
+            element.clear();
+        } catch (Exception e) {
+            Assert.fail("ERROR OCCURRED WHILE CLEARING TEXT");
+        }
+    }
+
 
 }
 

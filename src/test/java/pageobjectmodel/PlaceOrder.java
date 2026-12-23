@@ -58,5 +58,6 @@ public class PlaceOrder extends BaseClass implements PlaceOrderInterfaceElements
             clickOnElement(ok);
             Thread.sleep(4000);
             clickOnElement(logout);
+            close();
         }
     }
